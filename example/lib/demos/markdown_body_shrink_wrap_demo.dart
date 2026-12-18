@@ -5,8 +5,9 @@
 // TODO(goderbauer): Restructure the examples to avoid this ignore, https://github.com/flutter/flutter/issues/110208.
 // ignore_for_file: avoid_implementing_value_types
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+
 import '../shared/dropdown_menu.dart' as dropdown;
 import '../shared/markdown_demo_widget.dart';
 
@@ -30,7 +31,8 @@ This example demonstrates how `MarkdownBody`'s `shrinkWrap` property works.
   height.
 ''';
 
-class MarkdownBodyShrinkWrapDemo extends StatefulWidget implements MarkdownDemoWidget {
+class MarkdownBodyShrinkWrapDemo extends StatefulWidget
+    implements MarkdownDemoWidget {
   const MarkdownBodyShrinkWrapDemo({super.key});
 
   static const String _title = 'Shrink wrap demo';
@@ -39,7 +41,8 @@ class MarkdownBodyShrinkWrapDemo extends StatefulWidget implements MarkdownDemoW
   String get title => MarkdownBodyShrinkWrapDemo._title;
 
   @override
-  String get description => "This example demonstrates how MarkdownBody's "
+  String get description =>
+      "This example demonstrates how MarkdownBody's "
       'shrinkWrap property works.';
 
   @override
@@ -49,10 +52,12 @@ class MarkdownBodyShrinkWrapDemo extends StatefulWidget implements MarkdownDemoW
   Future<String> get notes => Future<String>.value(_notes);
 
   @override
-  State<MarkdownBodyShrinkWrapDemo> createState() => _MarkdownBodyShrinkWrapDemoState();
+  State<MarkdownBodyShrinkWrapDemo> createState() =>
+      _MarkdownBodyShrinkWrapDemoState();
 }
 
-class _MarkdownBodyShrinkWrapDemoState extends State<MarkdownBodyShrinkWrapDemo> {
+class _MarkdownBodyShrinkWrapDemoState
+    extends State<MarkdownBodyShrinkWrapDemo> {
   bool _shrinkWrap = true;
 
   final Map<String, bool> _shrinkWrapMenuItems = <String, bool>{
@@ -84,15 +89,9 @@ class _MarkdownBodyShrinkWrapDemoState extends State<MarkdownBodyShrinkWrapDemo>
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.grey.withOpacity(0.5),
-                    border: Border.all(
-                      color: Colors.red,
-                      width: 2,
-                    ),
+                    border: Border.all(color: Colors.red, width: 2),
                   ),
-                  child: MarkdownBody(
-                    data: _data,
-                    shrinkWrap: _shrinkWrap,
-                  ),
+                  child: MarkdownBody(data: _data, shrinkWrap: _shrinkWrap),
                 ),
               ),
             ],

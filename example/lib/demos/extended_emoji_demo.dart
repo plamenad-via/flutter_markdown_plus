@@ -2,9 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:markdown/markdown.dart' as md;
+
 import '../shared/markdown_demo_widget.dart';
 import '../shared/markdown_extensions.dart';
 
@@ -57,11 +58,13 @@ class ExtendedEmojiDemo extends StatelessWidget implements MarkdownDemoWidget {
   String get title => ExtendedEmojiDemo._title;
 
   @override
-  String get description => 'Demonstrates how to extend an existing inline'
+  String get description =>
+      'Demonstrates how to extend an existing inline'
       ' syntax parser by intercepting the parser onMatch routine.';
 
   @override
-  Future<String> get data => Future<String>.value('Simple test :smiley: :thumbsup:!');
+  Future<String> get data =>
+      Future<String>.value('Simple test :smiley: :thumbsup:!');
 
   @override
   Future<String> get notes => Future<String>.value(_notes);
@@ -86,12 +89,13 @@ class ExtendedEmojiDemo extends StatelessWidget implements MarkdownDemoWidget {
                   data: _notExtended + snapshot.data!,
                   extensionSet: MarkdownExtensionSet.githubWeb.value,
                 ),
-                const SizedBox(
-                  height: 24,
-                ),
+                const SizedBox(height: 24),
                 MarkdownBody(
                   data: _extended + snapshot.data!,
-                  extensionSet: md.ExtensionSet(<md.BlockSyntax>[], <md.InlineSyntax>[ExtendedEmojiSyntax()]),
+                  extensionSet: md.ExtensionSet(
+                    <md.BlockSyntax>[],
+                    <md.InlineSyntax>[ExtendedEmojiSyntax()],
+                  ),
                 ),
               ],
             ),

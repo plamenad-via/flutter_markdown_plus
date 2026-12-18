@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ignore_for_file: public_member_api_docs
 
@@ -18,11 +18,15 @@ class DropdownMenu<T> extends StatelessWidget {
     Color? menuItemBackground,
     EdgeInsetsGeometry? menuItemMargin,
     this.onChanged,
-  })  : assert(items.isNotEmpty, 'The items map must contain at least one entry'),
-        background = background ?? Colors.black12,
-        padding = padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        menuItemBackground = menuItemBackground ?? Colors.white,
-        menuItemMargin = menuItemMargin ?? const EdgeInsets.only(left: 4);
+  }) : assert(
+         items.isNotEmpty,
+         'The items map must contain at least one entry',
+       ),
+       background = background ?? Colors.black12,
+       padding =
+           padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+       menuItemBackground = menuItemBackground ?? Colors.white,
+       menuItemMargin = menuItemMargin ?? const EdgeInsets.only(left: 4);
 
   final Map<String, T> items;
 

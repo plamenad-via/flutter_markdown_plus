@@ -5,9 +5,10 @@
 // TODO(goderbauer): Restructure the examples to avoid this ignore, https://github.com/flutter/flutter/issues/110208.
 // ignore_for_file: avoid_implementing_value_types
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:markdown/markdown.dart' as md;
+
 import '../shared/markdown_demo_widget.dart';
 
 // ignore_for_file: public_member_api_docs
@@ -91,7 +92,8 @@ class SubscriptBuilder extends MarkdownElementBuilder {
 /// The subscript syntax demo provides an example of creating an inline syntax
 /// object which defines the syntax for the Markdown inline parser and an
 /// accompanying Markdown element builder object to handle subscript tags.
-class SubscriptSyntaxDemo extends StatelessWidget implements MarkdownDemoWidget {
+class SubscriptSyntaxDemo extends StatelessWidget
+    implements MarkdownDemoWidget {
   const SubscriptSyntaxDemo({super.key});
 
   static const String _title = 'Subscript Syntax Demo';
@@ -100,7 +102,8 @@ class SubscriptSyntaxDemo extends StatelessWidget implements MarkdownDemoWidget 
   String get title => SubscriptSyntaxDemo._title;
 
   @override
-  String get description => 'An example of how to create a custom inline '
+  String get description =>
+      'An example of how to create a custom inline '
       'syntax parser and element builder for numerical subscripts.';
 
   @override
@@ -120,7 +123,9 @@ class SubscriptSyntaxDemo extends StatelessWidget implements MarkdownDemoWidget 
             builders: <String, MarkdownElementBuilder>{
               'sub': SubscriptBuilder(),
             },
-            extensionSet: md.ExtensionSet(<md.BlockSyntax>[], <md.InlineSyntax>[SubscriptSyntax()]),
+            extensionSet: md.ExtensionSet(<md.BlockSyntax>[], <md.InlineSyntax>[
+              SubscriptSyntax(),
+            ]),
           );
         } else {
           return const CircularProgressIndicator();
@@ -131,7 +136,18 @@ class SubscriptSyntaxDemo extends StatelessWidget implements MarkdownDemoWidget 
 }
 
 class SubscriptBuilder extends MarkdownElementBuilder {
-  static const List<String> _subscripts = <String>['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
+  static const List<String> _subscripts = <String>[
+    '₀',
+    '₁',
+    '₂',
+    '₃',
+    '₄',
+    '₅',
+    '₆',
+    '₇',
+    '₈',
+    '₉',
+  ];
 
   @override
   Widget visitElementAfter(md.Element element, TextStyle? preferredStyle) {

@@ -5,8 +5,9 @@
 // TODO(goderbauer): Restructure the examples to avoid this ignore, https://github.com/flutter/flutter/issues/110208.
 // ignore_for_file: avoid_implementing_value_types
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+
 import '../shared/markdown_demo_widget.dart';
 
 // ignore_for_file: public_member_api_docs
@@ -144,7 +145,8 @@ is being preserved for reference purposes.
 This demo example is being preserved for reference purposes.
 """;
 
-class OriginalMarkdownDemo extends StatelessWidget implements MarkdownDemoWidget {
+class OriginalMarkdownDemo extends StatelessWidget
+    implements MarkdownDemoWidget {
   OriginalMarkdownDemo({super.key});
 
   static const String _title = 'Original Markdown Demo';
@@ -153,7 +155,8 @@ class OriginalMarkdownDemo extends StatelessWidget implements MarkdownDemoWidget
   String get title => OriginalMarkdownDemo._title;
 
   @override
-  String get description => 'The original demo example. This demo was '
+  String get description =>
+      'The original demo example. This demo was '
       'include with versions of the package prior to version 0.4.4.';
 
   @override
@@ -177,7 +180,11 @@ class OriginalMarkdownDemo extends StatelessWidget implements MarkdownDemoWidget
       ),
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.arrow_upward),
-        onPressed: () => controller.animateTo(0, duration: const Duration(seconds: 1), curve: Curves.easeOut),
+        onPressed: () => controller.animateTo(
+          0,
+          duration: const Duration(seconds: 1),
+          curve: Curves.easeOut,
+        ),
       ),
     );
   }

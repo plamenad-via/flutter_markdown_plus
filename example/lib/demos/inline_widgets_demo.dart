@@ -10,7 +10,8 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 import '../shared/markdown_demo_widget.dart';
 
-const String _data = '## Tall inline widget\n\n'
+const String _data =
+    '## Tall inline widget\n\n'
     'The ![tall star](inline-star) fits between two words.\n\n'
     '## Mixed-size text\n\n'
     'Small text **and big text** share a line.  \n'
@@ -34,7 +35,8 @@ class InlineWidgetsDemo extends StatefulWidget implements MarkdownDemoWidget {
   String get title => 'Inline widgets';
 
   @override
-  String get description => 'Compare how an inline widget and mixed-size text affect line height.';
+  String get description =>
+      'Compare how an inline widget and mixed-size text affect line height.';
 
   @override
   Future<String> get data => Future<String>.value(_data);
@@ -64,7 +66,11 @@ class _InlineWidgetsDemoState extends State<InlineWidgetsDemo> {
             forceStrutHeight: _forceStrutHeight,
             styleSheet: MarkdownStyleSheet(
               p: const TextStyle(fontSize: 16, height: 1.2),
-              strong: const TextStyle(fontSize: 32, height: 1.2, fontWeight: FontWeight.bold),
+              strong: const TextStyle(
+                fontSize: 32,
+                height: 1.2,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             imageBuilder: (Uri uri, String? title, String? alt) => Semantics(
               image: true,
@@ -72,7 +78,11 @@ class _InlineWidgetsDemoState extends State<InlineWidgetsDemo> {
               child: SizedBox(
                 width: 48,
                 height: 64,
-                child: Icon(Icons.star, size: 44, color: Theme.of(context).colorScheme.primary),
+                child: Icon(
+                  Icons.star,
+                  size: 44,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
             ),
           ),

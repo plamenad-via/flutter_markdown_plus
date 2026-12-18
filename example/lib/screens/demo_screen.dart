@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 import '../shared/markdown_demo_widget.dart';
@@ -80,9 +80,7 @@ class DemoRawDataView extends StatelessWidget {
               child: Text(
                 snapshot.data!,
                 softWrap: true,
-                style: Theme.of(context)
-                    .primaryTextTheme
-                    .bodyLarge!
+                style: Theme.of(context).primaryTextTheme.bodyLarge!
                     .copyWith(fontFamily: 'Roboto Mono', color: Colors.black),
               ),
             ),
@@ -111,7 +109,8 @@ class DemoNotesView extends StatelessWidget {
   ) async {
     await showDialog<Widget>(
       context: context,
-      builder: (BuildContext context) => _createDialog(context, text, href, title),
+      builder: (BuildContext context) =>
+          _createDialog(context, text, href, title),
     );
   }
 
@@ -120,41 +119,40 @@ class DemoNotesView extends StatelessWidget {
     String text,
     String? href,
     String title,
-  ) =>
-      AlertDialog(
-        title: const Text('Reference Link'),
-        content: SingleChildScrollView(
-          child: ListBody(
-            children: <Widget>[
-              Text(
-                'See the following link for more information:',
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Link text: $text',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Link destination: $href',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Link title: $title',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
+  ) => AlertDialog(
+    title: const Text('Reference Link'),
+    content: SingleChildScrollView(
+      child: ListBody(
+        children: <Widget>[
+          Text(
+            'See the following link for more information:',
+            style: Theme.of(context).textTheme.bodyLarge,
           ),
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
-          )
+          const SizedBox(height: 8),
+          Text(
+            'Link text: $text',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Link destination: $href',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Link title: $title',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ],
-      );
+      ),
+    ),
+    actions: <Widget>[
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: const Text('OK'),
+      ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -165,7 +163,8 @@ class DemoNotesView extends StatelessWidget {
           return Markdown(
             data: snapshot.data!,
             extensionSet: MarkdownExtensionSet.githubFlavored.value,
-            onTapLink: (String text, String? href, String title) => linkOnTapHandler(context, text, href, title),
+            onTapLink: (String text, String? href, String title) =>
+                linkOnTapHandler(context, text, href, title),
           );
         } else {
           return const CircularProgressIndicator();
