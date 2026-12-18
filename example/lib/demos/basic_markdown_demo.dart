@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
@@ -56,11 +56,13 @@ class BasicMarkdownDemo extends StatefulWidget implements MarkdownDemoWidget {
   String get title => BasicMarkdownDemo._title;
 
   @override
-  String get description => 'Shows the effect the four Markdown extension sets '
+  String get description =>
+      'Shows the effect the four Markdown extension sets '
       'have on basic and extended Markdown tagged elements.';
 
   @override
-  Future<String> get data => rootBundle.loadString('assets/markdown_test_page.md');
+  Future<String> get data =>
+      rootBundle.loadString('assets/markdown_test_page.md');
 
   @override
   Future<String> get notes => Future<String>.value(_notes);
@@ -72,10 +74,13 @@ class BasicMarkdownDemo extends StatefulWidget implements MarkdownDemoWidget {
 class _BasicMarkdownDemoState extends State<BasicMarkdownDemo> {
   MarkdownExtensionSet _extensionSet = MarkdownExtensionSet.githubFlavored;
 
-  final Map<String, MarkdownExtensionSet> _menuItems = Map<String, MarkdownExtensionSet>.fromIterables(
-    MarkdownExtensionSet.values.map((MarkdownExtensionSet e) => e.displayTitle),
-    MarkdownExtensionSet.values,
-  );
+  final Map<String, MarkdownExtensionSet> _menuItems =
+      Map<String, MarkdownExtensionSet>.fromIterables(
+        MarkdownExtensionSet.values.map(
+          (MarkdownExtensionSet e) => e.displayTitle,
+        ),
+        MarkdownExtensionSet.values,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +108,8 @@ class _BasicMarkdownDemoState extends State<BasicMarkdownDemo> {
                   data: snapshot.data!,
                   imageDirectory: 'https://raw.githubusercontent.com',
                   extensionSet: _extensionSet.value,
-                  onTapLink: (String text, String? href, String title) => linkOnTapHandler(context, text, href, title),
+                  onTapLink: (String text, String? href, String title) =>
+                      linkOnTapHandler(context, text, href, title),
                 ),
               ),
             ],
@@ -124,44 +130,52 @@ class _BasicMarkdownDemoState extends State<BasicMarkdownDemo> {
     String? href,
     String title,
   ) async {
-    unawaited(showDialog<Widget>(
-      context: context,
-      builder: (BuildContext context) => _createDialog(context, text, href, title),
-    ));
+    unawaited(
+      showDialog<Widget>(
+        context: context,
+        builder: (BuildContext context) =>
+            _createDialog(context, text, href, title),
+      ),
+    );
   }
 
-  Widget _createDialog(BuildContext context, String text, String? href, String title) => AlertDialog(
-        title: const Text('Reference Link'),
-        content: SingleChildScrollView(
-          child: ListBody(
-            children: <Widget>[
-              Text(
-                'See the following link for more information:',
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Link text: $text',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Link destination: $href',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Link title: $title',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
+  Widget _createDialog(
+    BuildContext context,
+    String text,
+    String? href,
+    String title,
+  ) => AlertDialog(
+    title: const Text('Reference Link'),
+    content: SingleChildScrollView(
+      child: ListBody(
+        children: <Widget>[
+          Text(
+            'See the following link for more information:',
+            style: Theme.of(context).textTheme.bodyLarge,
           ),
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
-          )
+          const SizedBox(height: 8),
+          Text(
+            'Link text: $text',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Link destination: $href',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Link title: $title',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ],
-      );
+      ),
+    ),
+    actions: <Widget>[
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: const Text('OK'),
+      ),
+    ],
+  );
 }

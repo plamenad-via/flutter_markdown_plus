@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../demos/basic_markdown_demo.dart';
 import '../demos/centered_header_demo.dart';
@@ -45,7 +45,12 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         child: ColoredBox(
           color: Colors.black12,
-          child: ListView(children: <Widget>[for (final MarkdownDemoWidget demo in _demos) DemoCard(widget: demo)]),
+          child: ListView(
+            children: <Widget>[
+              for (final MarkdownDemoWidget demo in _demos)
+                DemoCard(widget: demo),
+            ],
+          ),
         ),
       ),
     );
